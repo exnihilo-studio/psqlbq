@@ -1,2 +1,1 @@
-# psqlbq
-Repository for psqlbq data product
+README file for the token rotation branch.
