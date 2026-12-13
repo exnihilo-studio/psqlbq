@@ -1,0 +1,52 @@
+name: provision_resources.yml
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - '**'
+
+permissions:
+  id-token: write
+  contents: write
+  packages: read
+  pull-requests: read
+
+env:
+  GENESIS_ACTION_VERSION: v0.17.0
+  GENESIS_VERSION: v0.19.0
+
+jobs:
+
+  provision-resources:
+    name: "Provision resources"
+    runs-on: ubuntu-latest
+    environment: ${{ startsWith(github.ref, 'refs/tags/') && 'prod' || 'dev' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Checkout genesis-action
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: aalloul/genesis-action
+          ref: ${{ env.GENESIS_ACTION_VERSION }}
+          path: .genesis-action
+
+      - uses: ./.genesis-action/authenticate-with-gcp
+        with:
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER_NAME }}
+          gcp_project: ${{ vars.PROJECT_ID }}
+
+      - uses: ./.genesis-action/genesis-infra-api
+        with:
+          action: provision-resources
+          config_yml_file: data_product_definition.yml
+          genesis_version: ${{ env.GENESIS_VERSION }}
+          debug: true
+          run_terraform_apply: true
+          env_vars: ${{ toJSON(vars) }}
+          secrets: ${{ toJSON(secrets) }}
