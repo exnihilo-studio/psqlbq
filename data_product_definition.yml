@@ -27,3 +27,4 @@ sources:
     tables:
     - schema: public
       name: orders
+
