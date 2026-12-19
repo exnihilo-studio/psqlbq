@@ -14,7 +14,7 @@ permissions:
 
 env:
   GENESIS_ACTION_VERSION: v0.18.0
-  GENESIS_VERSION: v0.21.0-feat-rdbms-to-bigquery.2
+  GENESIS_VERSION: v0.21.0-feat-rdbms-to-bigquery.3
 
 jobs:
 
