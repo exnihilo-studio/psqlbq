@@ -7,7 +7,7 @@ github_maintainer_team_slug: exnihilo-team
 github_repo_visibility: public
 team_google_group: data_team@adamdataservices.com
 
-create_streams: true
+create_streams: false
 
 destination:
   write_mode: merge
