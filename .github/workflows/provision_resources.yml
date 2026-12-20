@@ -14,7 +14,7 @@ permissions:
 
 env:
   GENESIS_ACTION_VERSION: v0.18.0
-  GENESIS_VERSION: v0.22.0-feat-datastream-over-psc.2
+  GENESIS_VERSION: v0.22.0
 
 jobs:
 
