@@ -1,15 +1,18 @@
 type: rdbms_export
+
 name: PostgreSQL Alloy to BigQuery Export
 short_name: psqlbq
-description: This data product is dedicated to exporting PostgreSQL Alloy data to
-  BigQuery for analysis and reporting.
+description: This data product is dedicated to exporting PostgreSQL Alloy data to BigQuery for analysis and reporting.
 github_maintainer_team_slug: exnihilo-team
 github_repo_visibility: public
 team_google_group: data_team@adamdataservices.com
-create_streams: false
+
+create_streams: true
+
 destination:
   write_mode: merge
   data_freshness_seconds: 900
+
 sources:
 - environment: dev
   engine: alloydb
